@@ -12,6 +12,9 @@ class FakeRelayBus {
   /// Drop every n-th event to simulate unreliable relays (0 = never).
   int dropEvery = 0;
 
+  /// Whether deletion requests (NIP-09) are carried out.
+  bool obeysDeletions = true;
+
   FakeClient client() => FakeClient(this);
 
   static bool matches(Map<String, dynamic> f, NostrEvent e) {
@@ -38,6 +41,19 @@ class FakeRelayBus {
 
   void _publish(NostrEvent e) {
     published.add(e);
+    if (e.kind == 5 && obeysDeletions) {
+      stored.removeWhere(
+        (s) =>
+            s.pubkey == e.pubkey &&
+            e.tags.any(
+              (t) =>
+                  t[0] == 'e' && t[1] == s.id ||
+                  t[0] == 'a' &&
+                      t[1] == '${s.kind}:${s.pubkey}:${s.tag('d')}' &&
+                      s.createdAt <= e.createdAt,
+            ),
+      );
+    }
     if (e.kind < 20000 || e.kind >= 30000) stored.add(e);
     if (dropEvery > 0 && published.length % dropEvery == 0) return;
     for (final (filter, controller) in List.of(_subs)) {

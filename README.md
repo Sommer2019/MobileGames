@@ -91,6 +91,9 @@ Es gibt **kein eigenes Backend**, nichts muss betrieben oder bezahlt werden.
 * **Konto:** Beim ersten Start wird auf dem Gerät ein Schlüsselpaar (secp256k1) erzeugt.
   Daraus ergibt sich ein kurzer **Freundescode** wie `K7Q2M-9XW4P` (Hash des Schlüssels, über
   einen signierten Nostr-Eintrag auflösbar, nicht fälschbar) und ein **QR-Code**. Kein Login.
+* **Konto löschen:** *Konto & Freunde → Konto löschen* leert das Gerät und die eigenen Einträge auf
+  den Relays und schickt ihnen signierte Löschaufträge (NIP-09, NIP-62). Erzwingen lässt sich das
+  bei fremden Relays nicht.
 * **Freundesliste:** Freundescode kopieren und teilen, beim Freund unter
   *Konto & Freunde → Freund* einfügen. Ob Freunde online sind, sieht man am grünen Punkt.
 * **Gegner finden:** Für die Vermittlung (Matchmaking, Einladungen, Online-Status) werden
