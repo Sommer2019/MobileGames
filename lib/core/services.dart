@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'account.dart';
+import 'account_erase.dart';
 import 'account_transfer.dart';
 import 'chat.dart';
 import 'device_identity.dart';
@@ -65,6 +66,7 @@ class Services {
   static set instance(Services s) => _instance = s;
 
   static Future<Services> init() async {
+    await AccountErase.finish();
     await Moderation.I.load();
     final client = RelayPool();
     // After a reinstall the device key may point to an account that was

@@ -10,6 +10,7 @@ import 'admin_screen.dart';
 import 'watch.dart';
 import 'chat_view.dart';
 import 'connection_screen.dart';
+import 'delete_account.dart';
 import 'friend_code_widgets.dart';
 import 'moderation_ui.dart';
 import 'notification_settings.dart';
@@ -351,6 +352,17 @@ class _FriendsScreenState extends State<FriendsScreen> {
                         builder: (_) => const AccountTransferScreen(),
                       ),
                     ),
+                  ),
+                ),
+              if (!widget.pickMode)
+                Card(
+                  child: ListTile(
+                    key: const ValueKey('deleteTile'),
+                    leading: const Icon(Icons.delete_forever_outlined),
+                    title: const Text('Konto löschen'),
+                    subtitle: const Text('Auf diesem Gerät und den Relays'),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: () => deleteAccount(context),
                   ),
                 ),
               if (!widget.pickMode)

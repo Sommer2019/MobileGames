@@ -63,6 +63,14 @@ class DeviceIdentity {
     } catch (_) {}
   }
 
+  /// Removes the key kept by [remember] (deleting the account).
+  static Future<void> forget() async {
+    if (_testing || kIsWeb || !Platform.isIOS) return;
+    try {
+      await _storage.delete(key: _key);
+    } catch (_) {}
+  }
+
   /// A private key (64 hex chars) derived from a device id.
   static String keyFromDeviceId(String id) =>
       sha256.convert(utf8.encode('mobilegames-account-v1:$id')).toString();

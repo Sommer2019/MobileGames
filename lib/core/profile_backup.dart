@@ -19,10 +19,18 @@ class ProfileBackup {
   final NostrClient client;
   final Account account;
   Timer? _debounce;
+  bool _stopped = false;
+
+  /// Saves nothing any more (the account is being deleted).
+  void stop() {
+    _stopped = true;
+    _debounce?.cancel();
+  }
 
   /// Saves the profile a little later (several changes, one event).
   void schedule() {
     _debounce?.cancel();
+    if (_stopped) return;
     _debounce = Timer(const Duration(seconds: 5), publish);
   }
 
